@@ -37,6 +37,8 @@ Options:
       --no-worker-threads  Don't use worker threads                    [boolean]
       --node-arguments     Additional Node.js arguments for launching worker
                            processes (specify as a single string)       [string]
+      --randomize          Randomize test order                        [boolean]
+      --seed               Seed to reproduce randomized test order      [string]
   -s, --serial             Run tests serially                          [boolean]
   -t, --tap                Generate TAP output                         [boolean]
   -T, --timeout            Set global timeout (milliseconds or human-readable,
@@ -79,6 +81,18 @@ Files inside `node_modules` are *always* ignored. So are files starting with `_`
 * `**/tests/**/fixtures/**/*`
 
 When using `npm test`, you can pass positional arguments directly `npm test test2.js`, but flags needs to be passed like `npm test -- --verbose`.
+
+## Randomizing test order
+
+Use the `--randomize` flag to run selected test files and tests within each file in a deterministic random order. AVA preserves its normal execution semantics: serial tests still run before concurrent tests, and concurrent tests still run together.
+
+AVA prints the seed when randomization is enabled. Use `--seed` to reproduce the same order:
+
+```console
+npx ava --randomize --seed=ci-2026-06-07
+```
+
+When no seed is provided, AVA generates one for the run. `--randomize` cannot be combined with the `sortTestFiles` configuration hook.
 
 ## Running tests with matching titles
 
